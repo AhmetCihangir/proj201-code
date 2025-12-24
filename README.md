@@ -1,6 +1,6 @@
 # FAO Dataset Analysis Framework
 
-A comprehensive Python framework for analyzing FAO (Food and Agriculture Organization) environmental datasets, with specialized support for temperature change and precipitation data analysis. This project provides powerful tools for data visualization, statistical modeling, and machine learning-based clustering.
+A comprehensive Python framework for analyzing FAO (Food and Agriculture Organization) environmental datasets, with specialized support for temperature change, precipitation data analysis, and fertilizer usage evaluation. This project provides powerful tools for data visualization, statistical modeling, machine learning-based clustering, and multi-variable regression analysis.
 
 ---
 
@@ -13,7 +13,10 @@ A comprehensive Python framework for analyzing FAO (Food and Agriculture Organiz
 - [Core Classes](#core-classes)
   - [FAODataset](#faodataset)
   - [FAOTemperatureDataset](#faotemperaturedataset)
+  - [FAODatasetTemperatureWithFertilizerInput](#faodatasettemperaturewithfertilizerinput)
   - [NOAAPrecipitationData](#noaaprecipitationdata)
+  - [NOAAPrecipitationWithFertilizerInput](#noaaprecipitationwithfertilizerinput)
+  - [Evaluator](#evaluator)
 - [Usage Examples](#usage-examples)
 - [Supported Models](#supported-models)
 - [Data Sources](#data-sources)
@@ -28,10 +31,13 @@ This framework is designed for environmental data scientists and researchers wor
 
 - **Automated data preprocessing and cleaning**
 - **Multiple regression models** (Linear, Exponential, Polynomial, Logarithmic, Sigmoid, Trigonometric)
+- **Multi-variable analysis** (Temperature + Precipitation vs Fertilizer Usage)
 - **Model performance comparison** (R², RMSE, MAE metrics)
 - **Interactive visualizations** with matplotlib
 - **K-Means clustering** for country classification based on environmental trends
 - **Time-series analysis** with monthly and yearly aggregations
+- **Comprehensive evaluation pipeline** with automated plot saving
+- **Modular architecture** for easy extension and maintenance
 
 ---
 
@@ -39,14 +45,19 @@ This framework is designed for environmental data scientists and researchers wor
 
 ### Core Capabilities
 
-- ✅ Multi-model fitting and comparison
+- ✅ Multi-model fitting and comparison (8+ regression models)
 - ✅ Automated data transformation (wide to long format)
 - ✅ Country-specific and comparative analysis
-- ✅ Clustering algorithms for pattern recognition
+- ✅ Clustering algorithms for pattern recognition (with severity naming)
 - ✅ Statistical metrics calculation (R², RMSE, MAE)
 - ✅ Customizable plotting with multiple styles
 - ✅ Geospatial data integration
 - ✅ Progress tracking with tqdm
+- ✅ Combined climate-fertilizer relationship analysis
+- ✅ Linear and polynomial regression visualization
+- ✅ XGBoost machine learning support
+- ✅ Automated batch processing and plot saving
+- ✅ Smooth curve generation for polynomial models
 
 ---
 
@@ -59,7 +70,7 @@ This framework is designed for environmental data scientists and researchers wor
 pip install pandas numpy scipy
 
 # Machine learning
-pip install scikit-learn
+pip install scikit-learn xgboost
 
 # Visualization
 pip install matplotlib tqdm
@@ -76,8 +87,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from tqdm.notebook import tqdm
 
-# Import the framework classes
-# (Copy the FAODataset, FAOTemperatureDataset, NOAAPrecipitationData classes)
+# Import the framework classes (modular structure)
+from models.faoDataset import FAODataset
+from models.faoTemperatureDataset import FAOTemperatureDataset
+from models.faoDatasetTemperatureWithFertilizerInput import FAODatasetTemperatureWithFertilizerInput
+from models.noaaPrecipitationData import NOAAPrecipitationData
+from models.noaaPrecipitationWithFertilizerInput import NOAAPrecipitationWithFertilizerInput
+from models.evulator import Evaluator
 ```
 
 ---
@@ -86,14 +102,31 @@ from tqdm.notebook import tqdm
 
 ```
 proj201/
-├── faodatas/
-│   └── Environment_Temperature_change_E_All_Data/
-│       ├── Environment_Temperature_change_E_All_Data.csv
-│       └── Environment_Temperature_change_E_AreaCodes.csv
-├── PrecipitationData/
+├── models/                          # Modular class architecture
+│   ├── constants_methods.py        # Shared constants and utilities
+│   ├── faoDataset.py               # Base class for FAO datasets
+│   ├── faoTemperatureDataset.py    # Temperature analysis specialization
+│   ├── faoDatasetTemperatureWithFertilizerInput.py  # Temp + Fertilizer
+│   ├── noaaPrecipitationData.py    # Precipitation analysis
+│   ├── noaaPrecipitationWithFertilizerInput.py     # Precip + Fertilizer
+│   └── evulator.py                 # Multi-variable evaluation framework
+├── faodatas/                        # FAO datasets
+│   ├── Environment_Temperature_change_E_All_Data/
+│   │   ├── Environment_Temperature_change_E_All_Data.csv
+│   │   └── Environment_Temperature_change_E_AreaCodes.csv
+│   ├── Inputs_FertilizersProduct_E_All_Data/
+│   │   ├── Inputs_FertilizersProduct_E_All_Data.csv
+│   │   └── Inputs_FertilizersProduct_E_ItemCodes.csv
+│   └── [Other FAO datasets...]
+├── PrecipitationData/               # NOAA precipitation data
 │   ├── summed_precipitation_data.csv
-│   └── pandas_precipitation_data.csv
-├── analysis_of_datasets.ipynb
+│   ├── pandas_precipitation_data.csv
+│   └── pandas_precipitation_data_country_named.csv
+├── outputs/                         # Generated outputs
+│   ├── clusters/                    # Clustering results
+│   ├── evaluations/                 # Evaluation plots
+│   └── tutku_graph/                 # US-specific analysis
+├── analysis_of_datasets.ipynb      # Main analysis notebook
 └── README.md
 ```
 
@@ -468,6 +501,412 @@ def find_and_cluster_counties_depending_on_percipitation_change(
 ```
 **Purpose**: Similar to temperature clustering, but for precipitation trends.
 
+**Cluster Naming**: 
+- 💧 Decreased Precipitation
+- 🟢 Stable Precipitation  
+- 🌧️ Increased Precipitation
+
+---
+
+### FAODatasetTemperatureWithFertilizerInput
+
+**Combined analysis class** for temperature change and fertilizer usage relationships. Inherits from `FAOTemperatureDataset`.
+
+#### Key Features
+
+- **Fertilizer data integration** with temperature analysis
+- **Multi-year data transformation** for both datasets
+- **Correlation analysis** between climate variables and agricultural inputs
+
+#### Initialization
+
+```python
+fertilizer_dataset = pd.read_csv('./faodatas/Inputs_FertilizersProduct_E_All_Data/Inputs_FertilizersProduct_E_All_Data.csv')
+temperature_dataset = pd.read_csv('./faodatas/Environment_Temperature_change_E_All_Data/Environment_Temperature_change_E_All_Data.csv')
+
+fao_fertilizer_obj = FAODatasetTemperatureWithFertilizerInput(
+    temperature_dataset, 
+    fertilizer_dataset
+)
+```
+
+#### Key Methods
+
+```python
+def turn_element_name_into_code(self, element_name: str) -> int
+```
+**Purpose**: Convert fertilizer element name (e.g., "Agricultural Use") to FAO Element Code.
+
+```python
+def turn_fertilizer_type_into_code(self, fertilizer_type: str) -> int
+```
+**Purpose**: Convert fertilizer type name (e.g., "Urea", "Ammonium nitrate") to Item Code.
+
+```python
+def generate_fertilizer_year_data(self, data: pd.DataFrame, 
+                                  min_year: int = 1990, 
+                                  max_year: int = 2023) -> pd.DataFrame
+```
+**Purpose**: Transform wide-format fertilizer data (Y1990, Y1991, ...) into long format with Year and Value columns.
+
+```python
+def fit_plot_data_of_a_country_for_depending_on_one_fertilizer(
+    self,
+    country_name: str,
+    fertilizer_type: str,
+    models: list = ['linear_function'],
+    year_min: int = 1990,
+    year_max: int = 2023
+)
+```
+**Purpose**: Analyze relationship between temperature change and specific fertilizer usage for a country.
+
+**Available Fertilizer Types**:
+- "Urea"
+- "Ammonium nitrate (AN)"
+- "Calcium ammonium nitrate (CAN) and other mixtures with calcium carbonate"
+- "Ammonium sulphate"
+- "NPK fertilizers"
+- And more...
+
+**Example**:
+```python
+# Analyze USA's Urea usage vs temperature
+fao_fertilizer_obj.fit_plot_data_of_a_country_for_depending_on_one_fertilizer(
+    country_name="United States of America",
+    fertilizer_type="Urea",
+    models=['linear_function', 'polynomial_2nd_degree_function', 'polynomial_3rd_degree_function'],
+    year_min=2008,
+    year_max=2022
+)
+```
+
+---
+
+### NOAAPrecipitationWithFertilizerInput
+
+**Combined analysis class** for precipitation and fertilizer usage relationships. Inherits from `NOAAPrecipitationData`.
+
+#### Key Features
+
+- **Precipitation-fertilizer correlation analysis**
+- **Geospatial integration** with fertilizer data
+- **Multi-variable regression** support
+
+#### Initialization
+
+```python
+fertilizer_dataset = pd.read_csv('./faodatas/Inputs_FertilizersProduct_E_All_Data/Inputs_FertilizersProduct_E_All_Data.csv')
+precipitation_dataset = pd.read_csv('./PrecipitationData/summed_precipitation_data.csv')
+
+precip_fertilizer_obj = NOAAPrecipitationWithFertilizerInput(
+    precipitation_dataset,
+    fertilizer_dataset
+)
+```
+
+#### Key Methods
+
+```python
+def fit_plot_data_of_a_country_for_depending_on_one_fertilizer(
+    self,
+    country_name: str,
+    fertilizer_type: str,
+    models: list = ['linear_function'],
+    year_min: int = 1990,
+    year_max: int = 2023
+)
+```
+**Purpose**: Analyze relationship between precipitation and specific fertilizer usage.
+
+**Example**:
+```python
+# Analyze precipitation vs Ammonium nitrate in USA
+precip_fertilizer_obj.fit_plot_data_of_a_country_for_depending_on_one_fertilizer(
+    country_name="United States",
+    fertilizer_type="Ammonium nitrate (AN)",
+    models=['linear_function', 'exponential_function', 'polynomial_2nd_degree_function'],
+    year_min=2008,
+    year_max=2022
+)
+```
+
+---
+
+### Evaluator
+
+**Comprehensive evaluation framework** that combines temperature, precipitation, and fertilizer data for multi-variable analysis. This is the most powerful class for holistic climate-agriculture analysis.
+
+#### Key Features
+
+- **Multi-variable regression** (Temperature + Precipitation → Fertilizer Usage)
+- **Linear and polynomial regression** with comprehensive visualizations
+- **Feature importance analysis**
+- **XGBoost machine learning** support
+- **Automated plot generation and saving**
+- **Batch processing** for multiple countries
+- **Individual feature R² scores**
+- **US-specific analysis** with custom datasets
+
+#### Initialization
+
+```python
+# Initialize component datasets
+evaluation_temperature = FAODatasetTemperatureWithFertilizerInput(
+    temperature_dataset, 
+    fertilizer_dataset
+)
+evaluation_precipitation = NOAAPrecipitationWithFertilizerInput(
+    precipitation_dataset, 
+    fertilizer_dataset
+)
+
+# Create evaluator
+evaluator = Evaluator(evaluation_temperature, evaluation_precipitation)
+```
+
+#### Core Methods
+
+##### Linear Regression Analysis
+
+```python
+def linear_regression_temperature_precipitation_vs_fertilizer(
+    self,
+    country_name: str,
+    fertilizer_type: str,
+    year_min: int = 1990,
+    year_max: int = 2023,
+    save_path: str = "",
+    show_plot: bool = True
+)
+```
+**Purpose**: Perform linear regression analysis with Temperature and Precipitation as features predicting Fertilizer usage.
+
+**Generates**: 7-subplot comprehensive analysis including:
+1. **Actual vs Predicted** values
+2. **Residuals plot**
+3. **Feature importance** (coefficients)
+4. **Correlation heatmap**
+5. **Temperature vs Fertilizer** scatter
+6. **Precipitation vs Fertilizer** scatter
+7. **Model summary** with R², RMSE, MAE
+
+**Features**:
+- StandardScaler normalization
+- Train-test split
+- Comprehensive metrics calculation
+
+**Example**:
+```python
+evaluator.linear_regression_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    year_min=2008,
+    year_max=2023,
+    save_path="./outputs/evaluations/usa_urea_linear.png",
+    show_plot=True
+)
+```
+
+---
+
+##### Polynomial Regression Analysis
+
+```python
+def polynomial_temperature_precipitation_vs_fertilizer(
+    self,
+    country_name: str,
+    fertilizer_type: str,
+    degree: int = 2,
+    year_min: int = 1990,
+    year_max: int = 2023,
+    save_path: str = "",
+    show_plot: bool = True
+)
+```
+**Purpose**: Perform polynomial regression analysis for capturing non-linear relationships.
+
+**Generates**: 9-subplot comprehensive analysis including:
+1. **Actual vs Predicted** values
+2. **Residuals distribution** histogram
+3. **Residuals vs Fitted** scatter
+4. **Feature R² scores** (individual feature contributions)
+5. **Q-Q plot** for residual normality
+6. **Scale-Location plot** (residual spread)
+7. **Residuals vs Leverage** (influential points)
+8. **Cook's Distance** (outlier detection)
+9. **Model Summary** with equation and metrics
+
+**Features**:
+- Polynomial feature generation (degree 2-5 supported)
+- Individual feature R² calculation
+- Smooth curve generation using sorting
+- Complete diagnostic plots
+- Polynomial equation display
+
+**Example**:
+```python
+evaluator.polynomial_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    degree=3,
+    year_min=2008,
+    year_max=2022,
+    save_path="./outputs/evaluations/usa_urea_poly3.png"
+)
+```
+
+---
+
+##### US-Specific Linear Regression
+
+```python
+def us_linear_regression_temperature_precipitation_vs_fertilizer(
+    self,
+    fertilizer_type: str,
+    year_min: int = 1979,
+    year_max: int = 2015,
+    save_path: str = "",
+    show_plot: bool = True
+)
+```
+**Purpose**: Specialized analysis for United States using custom fertilizer dataset (from external Excel files).
+
+**Data Source**: Uses US-specific fertilizer consumption data with different formatting.
+
+**Example**:
+```python
+evaluator.us_linear_regression_temperature_precipitation_vs_fertilizer(
+    fertilizer_type="Urea",
+    year_min=1979,
+    year_max=2015,
+    save_path="./outputs/tutku_graph/usa_urea_custom.png"
+)
+```
+
+---
+
+##### US-Specific Polynomial Regression
+
+```python
+def us_polynomial_regression_temperature_precipitation_vs_fertilizer(
+    self,
+    fertilizer_type: str,
+    degree: int = 2,
+    year_min: int = 1979,
+    year_max: int = 2015,
+    save_path: str = "",
+    show_plot: bool = True
+)
+```
+**Purpose**: Polynomial regression for US-specific data with custom dataset.
+
+---
+
+##### Clustering-Based Country Identification
+
+```python
+def most_affected_countries_from_climate_change(
+    self,
+    year_min: int = 1961,
+    year_max: int = 2024
+) -> dict
+```
+**Purpose**: Identify countries most affected by climate change using K-Means clustering on both temperature and precipitation trends.
+
+**Returns**: Dictionary with:
+- `'temperature'`: Dict mapping cluster IDs to country arrays
+- `'precipitation'`: Dict mapping cluster IDs to country arrays
+- `'common'`: Dict with intersection of high-impact countries
+
+**Algorithm**:
+1. Clusters countries by temperature change rate
+2. Clusters countries by precipitation change rate
+3. Identifies countries in high-severity clusters for both
+4. Orders clusters by severity (🟢 Low → 🟡 Moderate → 🔴 High)
+
+**Example**:
+```python
+affected = evaluator.most_affected_countries_from_climate_change(year_min=2000)
+
+print("High temperature impact:", affected['temperature'][2])
+print("High precipitation impact:", affected['precipitation'][2])
+print("Most affected (both):", affected['common']['both_high'])
+```
+
+---
+
+##### Batch Processing
+
+```python
+def save_selected_countries_evaluation_results(
+    self,
+    country_names: list,
+    year_min: int = 1990,
+    year_max: int = 2023,
+    evaluation_functions: list = ["linear_regression", "polynomial_regression"],
+    isTutkuDataset: bool = False
+)
+```
+**Purpose**: Automatically generate and save evaluation plots for multiple countries.
+
+**Parameters**:
+- `country_names`: List of country names to analyze
+- `evaluation_functions`: Functions to run ["linear_regression", "polynomial_regression", "us_linear_regression", "us_polynomial_regression"]
+- `isTutkuDataset`: If True, uses US-specific dataset
+
+**Features**:
+- Automatic directory creation
+- Progress bar with tqdm
+- Error handling for missing data
+- Organized output structure
+
+**Example**:
+```python
+# Batch process multiple countries
+evaluator.save_selected_countries_evaluation_results(
+    country_names=["United States", "France", "Germany", "Italy"],
+    year_min=2008,
+    year_max=2022,
+    evaluation_functions=["linear_regression", "polynomial_regression"]
+)
+# Saves plots to ./outputs/evaluations/
+```
+
+---
+
+##### XGBoost Machine Learning
+
+```python
+def xgboost_temperature_precipitation_vs_fertilizer(
+    self,
+    country_name: str,
+    fertilizer_type: str,
+    year_min: int = 1990,
+    year_max: int = 2023,
+    n_estimators: int = 100,
+    max_depth: int = 5
+)
+```
+**Purpose**: Apply XGBoost gradient boosting for non-linear relationship modeling.
+
+**Features**:
+- Feature importance visualization
+- Comprehensive metrics
+- Handles complex non-linear patterns
+
+**Example**:
+```python
+evaluator.xgboost_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    year_min=2008,
+    year_max=2023,
+    n_estimators=150,
+    max_depth=6
+)
+```
+
 ---
 
 ## 📊 Usage Examples
@@ -476,7 +915,7 @@ def find_and_cluster_counties_depending_on_percipitation_change(
 
 ```python
 import pandas as pd
-from FAODataset import FAOTemperatureDataset
+from models.faoTemperatureDataset import FAOTemperatureDataset
 
 # Load dataset
 dataset = pd.read_csv('./faodatas/Environment_Temperature_change_E_All_Data/Environment_Temperature_change_E_All_Data.csv')
@@ -534,15 +973,18 @@ fao_dataset.find_and_cluster_counties_depending_on_temperature_change(
     num_tests=10
 )
 
-# Cluster countries into 4 groups
+# Cluster countries into groups with severity naming
 clusters = fao_dataset.find_and_cluster_counties_depending_on_temperature_change(
     year_min=2000,
-    num_k=4
+    num_k=3
 )
 
-# Analyze cluster 0 (highest warming)
-for country in clusters[0]:
-    print(country)
+# View clusters with severity names
+# 🟢 Low Temperature Impact
+# 🟡 Moderate Temperature Impact  
+# 🔴 High Temperature Impact
+for cluster_id, countries in clusters.items():
+    print(f"Cluster {cluster_id}: {countries}")
 ```
 
 ---
@@ -566,6 +1008,8 @@ fao_dataset.fit_and_plot_for_a_country_mean_of_each_year(
 ### Example 5: Precipitation Analysis
 
 ```python
+from models.noaaPrecipitationData import NOAAPrecipitationData
+
 # Load precipitation data
 precip_data = pd.read_csv("PrecipitationData/pandas_precipitation_data.csv")
 precip_dataset = NOAAPrecipitationData(precip_data)
@@ -576,11 +1020,167 @@ precip_dataset.match_each_country_with_its_coordinates()
 # Aggregate by country
 precip_dataset.sum_each_coordinates_precipitation()
 
-# Cluster countries by precipitation trends
-precip_clusters = precip_dataset.find_and_cluster_counties_depending_on_percipitation_change(
+# Cluster countries by precipitation trends with severity naming
+precip_clusters = precip_dataset.find_and_cluster_countries_depending_on_precipitation_change(
     year_min=1990,
     num_k=3
 )
+# 💧 Decreased Precipitation
+# 🟢 Stable Precipitation
+# 🌧️ Increased Precipitation
+```
+
+---
+
+### Example 6: Temperature-Fertilizer Relationship
+
+```python
+from models.faoDatasetTemperatureWithFertilizerInput import FAODatasetTemperatureWithFertilizerInput
+
+# Load datasets
+temperature_dataset = pd.read_csv('./faodatas/Environment_Temperature_change_E_All_Data/Environment_Temperature_change_E_All_Data.csv')
+fertilizer_dataset = pd.read_csv('./faodatas/Inputs_FertilizersProduct_E_All_Data/Inputs_FertilizersProduct_E_All_Data.csv')
+
+# Initialize combined analyzer
+fao_fertilizer_obj = FAODatasetTemperatureWithFertilizerInput(
+    temperature_dataset,
+    fertilizer_dataset
+)
+
+# Analyze USA's Urea usage vs temperature
+fao_fertilizer_obj.fit_plot_data_of_a_country_for_depending_on_one_fertilizer(
+    country_name="United States of America",
+    fertilizer_type="Urea",
+    models=['linear_function', 'polynomial_2nd_degree_function', 'polynomial_3rd_degree_function'],
+    year_min=2008,
+    year_max=2022
+)
+```
+
+---
+
+### Example 7: Multi-Variable Linear Regression with Evaluator
+
+```python
+from models.evulator import Evaluator
+
+# Initialize evaluator with temperature and precipitation analyzers
+evaluation_temperature = FAODatasetTemperatureWithFertilizerInput(temperature_dataset, fertilizer_dataset)
+evaluation_precipitation = NOAAPrecipitationWithFertilizerInput(precipitation_dataset, fertilizer_dataset)
+evaluator = Evaluator(evaluation_temperature, evaluation_precipitation)
+
+# Perform linear regression: Temperature + Precipitation → Fertilizer
+evaluator.linear_regression_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    year_min=2008,
+    year_max=2023,
+    save_path="./outputs/evaluations/usa_urea_linear.png",
+    show_plot=True
+)
+```
+
+---
+
+### Example 8: Polynomial Regression with Comprehensive Diagnostics
+
+```python
+# Perform 3rd degree polynomial regression with full diagnostic plots
+evaluator.polynomial_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    degree=3,
+    year_min=2008,
+    year_max=2022,
+    save_path="./outputs/evaluations/usa_urea_poly3.png"
+)
+
+# Generates 9 diagnostic plots:
+# 1. Actual vs Predicted
+# 2. Residuals Distribution
+# 3. Residuals vs Fitted
+# 4. Feature R² Scores
+# 5. Q-Q Plot
+# 6. Scale-Location
+# 7. Residuals vs Leverage
+# 8. Cook's Distance
+# 9. Model Summary with polynomial equation
+```
+
+---
+
+### Example 9: Identify Most Climate-Affected Countries
+
+```python
+# Use clustering to identify countries most affected by climate change
+affected = evaluator.most_affected_countries_from_climate_change(year_min=2000)
+
+# Countries with high temperature impact
+print("High temperature impact countries:")
+print(affected['temperature'][2])  # Highest severity cluster
+
+# Countries with high precipitation impact
+print("\nHigh precipitation change countries:")
+print(affected['precipitation'][2])
+
+# Countries affected by BOTH
+print("\nMost vulnerable countries (both climate factors):")
+print(affected['common']['both_high'])
+```
+
+---
+
+### Example 10: Batch Processing Multiple Countries
+
+```python
+# Automatically generate evaluation plots for multiple countries
+evaluator.save_selected_countries_evaluation_results(
+    country_names=["United States", "France", "Germany", "Italy", "Spain"],
+    year_min=2008,
+    year_max=2022,
+    evaluation_functions=["linear_regression", "polynomial_regression"]
+)
+
+# Saves organized plots to ./outputs/evaluations/
+# - usa_linear_regression.png
+# - usa_polynomial_regression.png
+# - france_linear_regression.png
+# - france_polynomial_regression.png
+# etc.
+```
+
+---
+
+### Example 11: XGBoost Machine Learning Analysis
+
+```python
+# Apply gradient boosting for non-linear pattern detection
+evaluator.xgboost_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    year_min=2008,
+    year_max=2023,
+    n_estimators=150,
+    max_depth=6
+)
+
+# Provides feature importance and advanced metrics
+```
+
+---
+
+### Example 12: US-Specific Analysis with Custom Dataset
+
+```python
+# For United States with specialized fertilizer data
+evaluator.us_linear_regression_temperature_precipitation_vs_fertilizer(
+    fertilizer_type="Urea",
+    year_min=1979,
+    year_max=2015,
+    save_path="./outputs/tutku_graph/usa_urea_custom.png"
+)
+
+# Also available: us_polynomial_regression_temperature_precipitation_vs_fertilizer
 ```
 
 ---
@@ -668,6 +1268,68 @@ predictions = results['preds']   # Predicted values
 
 ---
 
+### Automated Plot Saving
+
+All evaluation methods support automated plot saving:
+
+```python
+# Save without displaying
+evaluator.linear_regression_temperature_precipitation_vs_fertilizer(
+    country_name="France",
+    fertilizer_type="Urea",
+    year_min=2008,
+    year_max=2022,
+    save_path="./outputs/france_analysis.png",
+    show_plot=False  # Don't display, just save
+)
+```
+
+---
+
+### Smooth Curve Generation
+
+Polynomial models use advanced curve smoothing:
+
+```python
+# Automatically generates smooth curves by:
+# 1. Sorting data points by X values
+# 2. Computing predictions on sorted data
+# 3. Plotting continuous smooth lines
+```
+
+---
+
+### Individual Feature R² Scores
+
+Polynomial regression displays individual feature contributions:
+
+```python
+# In polynomial plots, see R² for:
+# - Temperature (original)
+# - Temperature² (quadratic)
+# - Precipitation (original)
+# - Precipitation² (quadratic)
+# - Temperature × Precipitation (interaction)
+```
+
+---
+
+### Cluster Severity Ordering
+
+Clustering algorithms automatically order by severity:
+
+**Temperature Clusters**:
+- 🟢 Low Temperature Impact (slow warming)
+- 🟡 Moderate Temperature Impact (average warming)
+- 🔴 High Temperature Impact (rapid warming)
+
+**Precipitation Clusters**:
+- 💧 Decreased Precipitation (drying)
+- 🟢 Stable Precipitation (minimal change)
+- 🌧️ Increased Precipitation (wetting)
+
+---
+
 ### Data Preprocessing
 
 The framework includes a `handle_data()` function that:
@@ -677,11 +1339,14 @@ The framework includes a `handle_data()` function that:
 - Ensures data quality
 
 ```python
+from models.constants_methods import handle_data
+
 def handle_data(data: pd.DataFrame) -> pd.DataFrame:
     drop_countries = [
         "Falkland Islands (Malvinas)", "Central Asia", 
         "Yugoslav SFR", "USSR", "Ethiopia PDR", 
-        "Czechoslovakia", "Belgium-Luxembourg"
+        "Czechoslovakia", "Belgium-Luxembourg",
+        "Serbia and Montenegro", "Sudan (former)"
     ]
     data = data[~data['Area'].isin(drop_countries)]
     data = data.dropna()
@@ -690,17 +1355,35 @@ def handle_data(data: pd.DataFrame) -> pd.DataFrame:
 
 ---
 
-### Color Palette
+### Modular Architecture
 
-The framework uses a predefined color palette for multi-country plots:
+The project uses a clean modular structure:
 
 ```python
-colors = [
-    'blue', 'orange', 'green', 'red', 'purple', 'brown', 'pink', 'gray', 
-    'olive', 'cyan', 'dark orange', 'gold', 'lightgreen', 'lightblue', 
-    'lightcoral', 'plum', 'salmon', 'turquoise', 'violet', 'wheat', 
-    'teal', 'navy', 'maroon', 'lime', 'indigo'
-]
+# models/constants_methods.py - Shared utilities
+colors = ["blue", "orange", "green", ...]
+base_dataset_dir = './faodatas/'
+
+# Easy to extend - just inherit from base classes
+class MyCustomAnalyzer(FAODataset):
+    def my_custom_method(self):
+        # Your implementation
+        pass
+```
+
+---
+
+### Progress Tracking
+
+Long operations show progress bars:
+
+```python
+from tqdm.notebook import tqdm
+
+# Automatically shown during:
+# - Batch processing multiple countries
+# - Large dataset transformations
+# - Clustering operations
 ```
 
 ---
@@ -730,9 +1413,11 @@ colors = [
 ### 1. Data Loading
 
 ```python
-# Always use absolute or relative paths
-base_dir = './faodatas/'
-dataset = pd.read_csv(base_dir + 'Environment_Temperature_change_E_All_Data.csv')
+# Use constants from the framework
+from models.constants_methods import base_dataset_dir
+
+# Load datasets consistently
+dataset = pd.read_csv(base_dataset_dir + 'Environment_Temperature_change_E_All_Data/Environment_Temperature_change_E_All_Data.csv')
 ```
 
 ### 2. Model Selection
@@ -760,7 +1445,24 @@ clusters = fao_dataset.find_and_cluster_counties_depending_on_temperature_change
 )
 ```
 
-### 4. Performance Optimization
+### 4. Evaluation Pipeline
+
+```python
+# Use the Evaluator for comprehensive analysis
+# 1. Start with linear regression
+evaluator.linear_regression_temperature_precipitation_vs_fertilizer(...)
+
+# 2. Try polynomial if linear R² is low
+evaluator.polynomial_temperature_precipitation_vs_fertilizer(..., degree=2)
+
+# 3. Use XGBoost for complex non-linear patterns
+evaluator.xgboost_temperature_precipitation_vs_fertilizer(...)
+
+# 4. Batch process for multiple countries
+evaluator.save_selected_countries_evaluation_results([...])
+```
+
+### 5. Performance Optimization
 
 ```python
 # Use progress bars for long operations
@@ -772,6 +1474,27 @@ fao_dataset.change_month_values_to_yearly_values(
     min_year=2010,  # Instead of 1961
     max_year=2024
 )
+
+# Save plots without displaying for batch processing
+evaluator.polynomial_temperature_precipitation_vs_fertilizer(
+    ...,
+    save_path="./outputs/plot.png",
+    show_plot=False  # Faster for batch operations
+)
+```
+
+### 6. Modular Development
+
+```python
+# Import only what you need
+from models.faoDataset import FAODataset
+from models.evulator import Evaluator
+
+# Extend classes for custom functionality
+class MyCustomAnalyzer(Evaluator):
+    def my_analysis(self):
+        # Your custom implementation
+        pass
 ```
 
 ---
@@ -849,7 +1572,10 @@ This project is for educational and research purposes. Please cite FAO and NOAA 
 ### Essential Commands
 
 ```python
-# 1. Load and initialize
+# 1. Load and initialize (modular imports)
+from models.faoTemperatureDataset import FAOTemperatureDataset
+from models.evulator import Evaluator
+
 dataset = FAOTemperatureDataset(pd.read_csv('data.csv'))
 
 # 2. Visualize single country
@@ -862,18 +1588,47 @@ dataset.fit_and_plot_for_a_country_a_month(
     models=['linear_function', 'polynomial_2nd_degree_function']
 )
 
-# 4. Cluster countries
+# 4. Cluster countries with severity naming
 clusters = dataset.find_and_cluster_counties_depending_on_temperature_change(num_k=3)
+# 🟢 Low → 🟡 Moderate → 🔴 High Temperature Impact
 
-# 5. Access results
+# 5. Multi-variable evaluation
+evaluator.polynomial_temperature_precipitation_vs_fertilizer(
+    country_name="United States",
+    fertilizer_type="Urea",
+    degree=3,
+    year_min=2008,
+    year_max=2022
+)
+
+# 6. Batch processing
+evaluator.save_selected_countries_evaluation_results(
+    country_names=["USA", "France", "Germany"],
+    evaluation_functions=["linear_regression", "polynomial_regression"]
+)
+
+# 7. Access results
 results = dataset.fitted_models['Türkiye_January']['linear_function']
 print(f"R²: {results['r2']:.4f}")
 ```
 
+### Key Features Summary
+
+| Feature | Class | Method |
+|---------|-------|--------|
+| **Temperature Analysis** | FAOTemperatureDataset | `fit_and_plot_for_a_country_a_month()` |
+| **Precipitation Analysis** | NOAAPrecipitationData | `find_and_cluster_countries_depending_on_precipitation_change()` |
+| **Temp + Fertilizer** | FAODatasetTemperatureWithFertilizerInput | `fit_plot_data_of_a_country_for_depending_on_one_fertilizer()` |
+| **Multi-variable Linear** | Evaluator | `linear_regression_temperature_precipitation_vs_fertilizer()` |
+| **Multi-variable Polynomial** | Evaluator | `polynomial_temperature_precipitation_vs_fertilizer()` |
+| **Climate Impact Clustering** | Evaluator | `most_affected_countries_from_climate_change()` |
+| **Batch Processing** | Evaluator | `save_selected_countries_evaluation_results()` |
+| **Machine Learning** | Evaluator | `xgboost_temperature_precipitation_vs_fertilizer()` |
+
 ---
 
 **Created by**: Senior Data Analyst & Software Developer  
-**Last Updated**: December 2025  
-**Version**: 1.0.0
+**Last Updated**: December 2024  
+**Version**: 2.0.0
 
 For questions or contributions, please refer to the project repository.
