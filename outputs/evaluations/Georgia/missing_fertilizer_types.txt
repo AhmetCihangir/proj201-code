@@ -1,0 +1,26 @@
+Sodium nitrate - polynomial_temperature_precipitation_vs_fertilizer
+Sodium nitrate - linear_regression_temperature_precipitation_vs_fertilizer
+Urea and ammonium nitrate solutions (UAN) - polynomial_temperature_precipitation_vs_fertilizer
+Urea and ammonium nitrate solutions (UAN) - linear_regression_temperature_precipitation_vs_fertilizer
+Ammonia; anhydrous - polynomial_temperature_precipitation_vs_fertilizer
+Ammonia; anhydrous - linear_regression_temperature_precipitation_vs_fertilizer
+Other nitrogenous fertilizers; n.e.c. - polynomial_temperature_precipitation_vs_fertilizer
+Other nitrogenous fertilizers; n.e.c. - linear_regression_temperature_precipitation_vs_fertilizer
+Phosphate rock - polynomial_temperature_precipitation_vs_fertilizer
+Phosphate rock - linear_regression_temperature_precipitation_vs_fertilizer
+Superphosphates above 35% - polynomial_temperature_precipitation_vs_fertilizer
+Superphosphates above 35% - linear_regression_temperature_precipitation_vs_fertilizer
+Other phosphatic fertilizers; n.e.c. - polynomial_temperature_precipitation_vs_fertilizer
+Other phosphatic fertilizers; n.e.c. - linear_regression_temperature_precipitation_vs_fertilizer
+Potassium chloride (muriate of potash) (MOP) - polynomial_temperature_precipitation_vs_fertilizer
+Potassium chloride (muriate of potash) (MOP) - linear_regression_temperature_precipitation_vs_fertilizer
+Other potassic fertilizers; n.e.c. - polynomial_temperature_precipitation_vs_fertilizer
+Other potassic fertilizers; n.e.c. - linear_regression_temperature_precipitation_vs_fertilizer
+Diammonium phosphate (DAP) - polynomial_temperature_precipitation_vs_fertilizer
+Diammonium phosphate (DAP) - linear_regression_temperature_precipitation_vs_fertilizer
+Other NP compounds - polynomial_temperature_precipitation_vs_fertilizer
+Other NP compounds - linear_regression_temperature_precipitation_vs_fertilizer
+Other NK compounds - polynomial_temperature_precipitation_vs_fertilizer
+Other NK compounds - linear_regression_temperature_precipitation_vs_fertilizer
+PK compounds - polynomial_temperature_precipitation_vs_fertilizer
+PK compounds - linear_regression_temperature_precipitation_vs_fertilizer

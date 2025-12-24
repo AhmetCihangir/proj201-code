@@ -1,0 +1,8 @@
+--- Most Affected Countries from Temperature Change ---
+Albania - Andorra - Armenia - Aruba - Austria - Azerbaijan - Bahamas - Bahrain - Bangladesh - Belarus - Bhutan - Bosnia and Herzegovina - Bulgaria - Cabo Verde - Cayman Islands - Croatia - Cuba - Cyprus - Czechia - Eastern Europe - Europe - France - Georgia - Germany - Greece - Hungary - Iraq - Israel - Jamaica - Jordan - Kiribati - Kuwait - Latvia - Lebanon - Liechtenstein - Lithuania - Luxembourg - Monaco - Montenegro - Myanmar - North Macedonia - Palestine - Poland - Qatar - Romania - Saudi Arabia - Serbia - Singapore - Slovakia - Slovenia - Solomon Islands - Southern Europe - Svalbard and Jan Mayen Islands - Switzerland - Türkiye - Ukraine - Western Asia - Western Europe - Moldova - Russia - Syria
+
+--- Most Affected Countries from Precipitation Change ---
+Algeria - Antigua and Barbuda - Aruba - Barbados - Bermuda - Bolivia - Brazil - Cabo Verde - Cambodia - Canada - Colombia - Cyprus - Dominican Republic - Equatorial Guinea - Estonia - Faroe Islands - France - French Polynesia - Gabon - Georgia - Germany - Greenland - Haiti - Honduras - Jamaica - Laos - Latvia - Lithuania - Madagascar - Maldives - Malta - Marshall Islands - Morocco - Nauru - Netherlands - Norway - Papua New Guinea - Peru - Portugal - Samoa - Spain - Sri Lanka - St. Lucia - Sweden - Switzerland - Taiwan - Tunisia - Türkiye - United Kingdom - United States - Uruguay - Venezuela
+
+--- Countries Affected by Both Temperature and Precipitation Changes ---
+Cyprus - France - Jamaica - Georgia - Lithuania - Cabo Verde - Germany - Switzerland - Latvia - Aruba - Türkiye

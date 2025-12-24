@@ -1,0 +1,46 @@
+Urea - us_polynomial_temperature_precipitation_vs_fertilizer
+Urea - us_linear_regression_temperature_precipitation_vs_fertilizer
+Ammonium sulphate - us_polynomial_temperature_precipitation_vs_fertilizer
+Ammonium sulphate - us_linear_regression_temperature_precipitation_vs_fertilizer
+Ammonium nitrate (AN) - us_polynomial_temperature_precipitation_vs_fertilizer
+Ammonium nitrate (AN) - us_linear_regression_temperature_precipitation_vs_fertilizer
+Calcium ammonium nitrate (CAN) and other mixtures with calcium carbonate - us_polynomial_temperature_precipitation_vs_fertilizer
+Calcium ammonium nitrate (CAN) and other mixtures with calcium carbonate - us_linear_regression_temperature_precipitation_vs_fertilizer
+Sodium nitrate - us_polynomial_temperature_precipitation_vs_fertilizer
+Sodium nitrate - us_linear_regression_temperature_precipitation_vs_fertilizer
+Urea and ammonium nitrate solutions (UAN) - us_polynomial_temperature_precipitation_vs_fertilizer
+Urea and ammonium nitrate solutions (UAN) - us_linear_regression_temperature_precipitation_vs_fertilizer
+Ammonia; anhydrous - us_polynomial_temperature_precipitation_vs_fertilizer
+Ammonia; anhydrous - us_linear_regression_temperature_precipitation_vs_fertilizer
+Other nitrogenous fertilizers; n.e.c. - us_polynomial_temperature_precipitation_vs_fertilizer
+Other nitrogenous fertilizers; n.e.c. - us_linear_regression_temperature_precipitation_vs_fertilizer
+Phosphate rock - us_polynomial_temperature_precipitation_vs_fertilizer
+Phosphate rock - us_linear_regression_temperature_precipitation_vs_fertilizer
+Superphosphates above 35% - us_polynomial_temperature_precipitation_vs_fertilizer
+Superphosphates above 35% - us_linear_regression_temperature_precipitation_vs_fertilizer
+Superphosphates; other - us_polynomial_temperature_precipitation_vs_fertilizer
+Superphosphates; other - us_linear_regression_temperature_precipitation_vs_fertilizer
+Other phosphatic fertilizers; n.e.c. - us_polynomial_temperature_precipitation_vs_fertilizer
+Other phosphatic fertilizers; n.e.c. - us_linear_regression_temperature_precipitation_vs_fertilizer
+Potassium chloride (muriate of potash) (MOP) - us_polynomial_temperature_precipitation_vs_fertilizer
+Potassium chloride (muriate of potash) (MOP) - us_linear_regression_temperature_precipitation_vs_fertilizer
+Potassium sulphate (sulphate of potash) (SOP) - us_polynomial_temperature_precipitation_vs_fertilizer
+Potassium sulphate (sulphate of potash) (SOP) - us_linear_regression_temperature_precipitation_vs_fertilizer
+Other potassic fertilizers; n.e.c. - us_polynomial_temperature_precipitation_vs_fertilizer
+Other potassic fertilizers; n.e.c. - us_linear_regression_temperature_precipitation_vs_fertilizer
+NPK fertilizers - us_polynomial_temperature_precipitation_vs_fertilizer
+NPK fertilizers - us_linear_regression_temperature_precipitation_vs_fertilizer
+Diammonium phosphate (DAP) - us_polynomial_temperature_precipitation_vs_fertilizer
+Diammonium phosphate (DAP) - us_linear_regression_temperature_precipitation_vs_fertilizer
+Monoammonium phosphate (MAP) - us_polynomial_temperature_precipitation_vs_fertilizer
+Monoammonium phosphate (MAP) - us_linear_regression_temperature_precipitation_vs_fertilizer
+Other NP compounds - us_polynomial_temperature_precipitation_vs_fertilizer
+Other NP compounds - us_linear_regression_temperature_precipitation_vs_fertilizer
+Potassium nitrate - us_polynomial_temperature_precipitation_vs_fertilizer
+Potassium nitrate - us_linear_regression_temperature_precipitation_vs_fertilizer
+Other NK compounds - us_polynomial_temperature_precipitation_vs_fertilizer
+Other NK compounds - us_linear_regression_temperature_precipitation_vs_fertilizer
+PK compounds - us_polynomial_temperature_precipitation_vs_fertilizer
+PK compounds - us_linear_regression_temperature_precipitation_vs_fertilizer
+Fertilizers n.e.c. - us_polynomial_temperature_precipitation_vs_fertilizer
+Fertilizers n.e.c. - us_linear_regression_temperature_precipitation_vs_fertilizer

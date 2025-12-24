@@ -1,4 +1,4 @@
- Area Code, M49 Code, Area
+Area Code,M49 Code,Area
 2,'004,Afghanistan
 5100,'002,Africa
 51000,'002.03,Africa (excluding intra-trade)
@@ -34,6 +34,7 @@
 17,'060,Bermuda
 18,'064,Bhutan
 19,'068,Bolivia (Plurinational State of)
+19,'068,Bolivia
 80,'070,Bosnia and Herzegovina
 20,'072,Botswana
 21,'076,Brazil
@@ -60,10 +61,13 @@
 96,'344,China; Hong Kong SAR
 128,'446,China; Macao SAR
 41,'156,China; mainland
+41,'156,China
 214,'158,China; Taiwan Province of
+214,'158,Taiwan
 44,'170,Colombia
 45,'174,Comoros
 46,'178,Congo
+46,'178,Congo Republic
 47,'184,Cook Islands
 48,'188,Costa Rica
 107,'384,Côte d'Ivoire
@@ -73,7 +77,9 @@
 167,'203,Czechia
 51,'200,Czechoslovakia
 116,'408,Democratic People's Republic of Korea
+116,'408,North Korea
 250,'180,Democratic Republic of the Congo
+250,'180,DR Congo
 54,'208,Denmark
 72,'262,Djibouti
 55,'212,Dominica
@@ -128,6 +134,7 @@
 100,'356,India
 101,'360,Indonesia
 102,'364,Iran (Islamic Republic of)
+102,'364,Iran
 103,'368,Iraq
 104,'372,Ireland
 264,'833,Isle of Man
@@ -144,6 +151,7 @@
 58020,'432.03,Land Locked Developing Countries (excluding intra-trade)
 5802,'432,Land Locked Developing Countries (LLDCs)
 120,'418,Lao People's Democratic Republic
+120,'418,Laos
 119,'428,Latvia
 58010,'199.03,Least Developed Countries (excluding intra-trade)
 5801,'199,Least Developed Countries (LDCs)
@@ -188,6 +196,7 @@
 58170,'902.03,Net Food Importing Developing Countries (excluding intra-trade)
 5817,'902,Net Food Importing Developing Countries (NFIDCs)
 150,'528,Netherlands (Kingdom of the)
+150,'528,Netherlands
 151,'530,Netherlands Antilles (former)
 153,'540,New Caledonia
 156,'554,New Zealand
@@ -225,15 +234,21 @@
 177,'630,Puerto Rico
 179,'634,Qatar
 117,'410,Republic of Korea
+117,'410,South Korea
 146,'498,Republic of Moldova
+146,'498,Moldova
 182,'638,Réunion
 183,'642,Romania
 185,'643,Russian Federation
+185,'643,Russia
 184,'646,Rwanda
 188,'659,Saint Kitts and Nevis
+188,'659,St. Kitts and Nevis
 189,'662,Saint Lucia
+189,'662,St. Lucia
 190,'666,Saint Pierre and Miquelon
 191,'670,Saint Vincent and the Grenadines
+191,'670,St. Vincent and the Grenadines
 244,'882,Samoa
 192,'674,San Marino
 193,'678,Sao Tome and Principe
@@ -271,6 +286,7 @@
 210,'752,Sweden
 211,'756,Switzerland
 212,'760,Syrian Arab Republic
+212,'760,Syria
 208,'762,Tajikistan
 216,'764,Thailand
 176,'626,Timor-Leste
@@ -287,15 +303,20 @@
 230,'804,Ukraine
 225,'784,United Arab Emirates
 229,'826,United Kingdom of Great Britain and Northern Ireland
+229,'826,United Kingdom
 215,'834,United Republic of Tanzania
+215,'834,Tanzania
 231,'840,United States of America
+231,'840,United States
 240,'850,United States Virgin Islands
 234,'858,Uruguay
 228,'810,USSR
 235,'860,Uzbekistan
 155,'548,Vanuatu
 236,'862,Venezuela (Bolivarian Republic of)
+236,'862,Venezuela
 237,'704,Viet Nam
+237,'704,Vietnam
 243,'876,Wallis and Futuna Islands
 5105,'011,Western Africa
 51050,'011.03,Western Africa (excluding intra-trade)
